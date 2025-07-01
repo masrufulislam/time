@@ -1,0 +1,568 @@
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Color Variables */
+:root {
+    /* Light Mode Colors */
+    --body-bg-light: linear-gradient(90deg, #FAFAFA 0%, #9CF8FF 100%);
+    --container-bg-light: rgba(255, 255, 255, 0.15);
+    --container-shadow-light: 0 10px 30px rgba(0, 0, 0, 0.33);
+    --h1-color-light: #000000;
+    --h1-shadow-light: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    --display-bg-light: rgba(255, 255, 255, 0.9);
+    --display-color-light: #000000;
+    --display-shadow-light: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    --button-bg-light: rgba(255, 255, 255, 0.9);
+    --button-text-color-light: #000000;
+    --button-border-light: 1px solid rgba(0, 0, 0, 0.1);
+    --button-shadow-light: 0 5px 15px rgba(0, 0, 0, 0.2);
+    --input-bg-light: rgba(255, 255, 255, 0.7);
+    --input-border-light: 1px solid rgba(0, 0, 0, 0.15);
+    --input-color-light: #000000;
+    --input-placeholder-light: #888;
+
+    /* Modal specific colors - Light Mode*/
+    --modal-h2-color-light: #000000;
+    --modal-text-color-light: #000000;
+    --modal-close-color-light: #999;
+    --modal-close-hover-color-light: rgb(0, 0, 0);
+    --modal-bg-light: linear-gradient(90deg, #FAFAFA 0%, #9CF8FF 100%);
+
+
+    /* Dark Mode Colors */
+    --body-bg-dark: linear-gradient(to bottom right, #000814, #091e25, #1c7e8f);
+    --container-bg-dark: rgba(255, 255, 255, 0.1);
+    --container-shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --h1-color-dark: #fff;
+    --h1-shadow-dark: 2px 2px 5px rgba(0, 0, 0, 0.4);
+    --display-bg-dark: rgba(0, 0, 0, 0.3);
+    --display-color-dark: #FFFFFF;
+    --display-shadow-dark: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    --button-bg-dark: rgba(0, 0, 0, 0.2);
+    --button-text-color-dark: #fff;
+    --button-border-dark: 1px solid rgba(255, 255, 255, 0.3);
+    --button-shadow-dark: 0 5px 15px rgba(0, 0, 0, 0.3);
+    --input-bg-dark: rgba(0, 0, 0, 0.2);
+    --input-border-dark: 1px solid rgba(255, 255, 255, 0.3);
+    --input-color-dark: #fff;
+    --input-placeholder-dark: #aaa;
+
+    /* Modal specific colors - Dark Mode*/
+    --modal-h2-color-dark: #fff;
+    --modal-text-color-dark: #fff;
+    --modal-close-color-dark: #bbb;
+    --modal-close-hover-color-dark: rgb(53, 90, 104);
+    --modal-bg-dark: var(--body-bg-dark);
+}
+
+/* Light Mode Defaults */
+body.light-mode {
+    color: var(--button-text-color-light);
+}
+
+body.light-mode .background {
+    background: var(--body-bg-light);
+}
+
+body.light-mode .timer-container {
+    background-color: var(--container-bg-light);
+    box-shadow: var(--container-shadow-light);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+body.light-mode h1 {
+    color: var(--h1-color-light);
+    text-shadow: var(--h1-shadow-light);
+}
+
+body.light-mode .display {
+    background-color: var(--display-bg-light);
+    color: var(--display-color-light);
+    box-shadow: var(--display-shadow-light);
+    border: var(--button-border-light);
+}
+
+body.light-mode .input-section input[type="number"] {
+    background-color: var(--input-bg-light);
+    border: var(--input-border-light);
+    color: var(--input-color-light);
+    font-family: 'Orbitron', monospace;
+}
+body.light-mode .input-section input::placeholder {
+    color: var(--input-placeholder-light);
+}
+body.light-mode .input-section span {
+    color: var(--h1-color-light);
+    font-family: 'Orbitron', monospace;
+}
+
+body.light-mode .controls button,
+body.light-mode .controls-button {
+    background: var(--button-bg-light);
+    box-shadow: var(--button-shadow-light);
+    color: var(--button-text-color-light);
+    border: var(--button-border-light);
+    font-family: 'Orbitron', sans-serif;
+}
+
+body.light-mode .controls button:hover,
+body.light-mode .controls-button:hover {
+    filter: brightness(0.9);
+}
+
+/* Light Mode Modal Styles */
+body.light-mode .modal-content {
+    background: var(--modal-bg-light);
+    box-shadow: var(--container-shadow-light);
+    color: var(--modal-text-color-light);
+    border: var(--button-border-light);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.light-mode .modal-content h2 {
+    color: var(--modal-h2-color-light);
+    text-shadow: var(--h1-shadow-light);
+    font-family: 'Orbitron', sans-serif;
+}
+
+body.light-mode .close-button {
+    color: var(--modal-close-color-light);
+}
+
+body.light-mode .close-button:hover,
+body.light-mode .close-button:focus {
+    color: var(--modal-close-hover-color-light);
+}
+
+body.light-mode .modal-button {
+    background: var(--button-bg-light);
+    box-shadow: var(--button-shadow-light);
+    color: var(--button-text-color-light);
+    border: var(--button-border-light);
+    font-family: 'Orbitron', sans-serif;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+body.light-mode .modal-button:hover {
+    filter: brightness(0.9);
+}
+
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    color: var(--button-text-color-dark);
+}
+
+body.dark-mode .background {
+    background: var(--body-bg-dark);
+}
+
+body.dark-mode .timer-container {
+    background-color: var(--container-bg-dark);
+    box-shadow: var(--container-shadow-dark);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+body.dark-mode h1 {
+    color: var(--h1-color-dark);
+    text-shadow: var(--h1-shadow-dark);
+}
+
+body.dark-mode .display {
+    background-color: var(--display-bg-dark);
+    color: var(--display-color-dark);
+    box-shadow: var(--display-shadow-dark);
+    border: var(--button-border-dark);
+}
+
+body.dark-mode .input-section input[type="number"] {
+    background-color: var(--input-bg-dark);
+    border: var(--input-border-dark);
+    color: var(--input-color-dark);
+    font-family: 'Orbitron', monospace;
+}
+body.dark-mode .input-section input::placeholder {
+    color: var(--input-placeholder-dark);
+}
+body.dark-mode .input-section span {
+    color: var(--h1-color-dark);
+    font-family: 'Orbitron', monospace;
+}
+
+body.dark-mode .controls button,
+body.dark-mode .controls-button {
+    background: var(--button-bg-dark);
+    box-shadow: var(--button-shadow-dark);
+    color: var(--button-text-color-dark);
+    border: var(--button-border-dark);
+    font-family: 'Orbitron', sans-serif;
+}
+
+body.dark-mode .controls button:hover,
+body.dark-mode .controls-button:hover {
+    filter: brightness(1.1);
+}
+
+/* Dark Mode Message Modal Styles */
+body.dark-mode .modal-content {
+    background: var(--modal-bg-dark);
+    box-shadow: var(--container-shadow-dark);
+    color: var(--modal-text-color-dark);
+    border: var(--button-border-dark);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.dark-mode .modal-content h2 {
+    color: var(--modal-h2-color-dark);
+    text-shadow: var(--h1-shadow-dark);
+    font-family: 'Orbitron', sans-serif;
+}
+
+body.dark-mode .close-button {
+    color: var(--modal-close-color-dark);
+}
+
+body.dark-mode .close-button:hover,
+body.dark-mode .close-button:focus {
+    color: var(--modal-close-hover-color-dark);
+}
+
+body.dark-mode .modal-button {
+    background: var(--button-bg-dark);
+    box-shadow: var(--button-shadow-dark);
+    color: var(--button-text-color-dark);
+    border: var(--button-border-dark);
+    font-family: 'Orbitron', sans-serif;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+body.dark-mode .modal-button:hover {
+    filter: brightness(1.1);
+}
+
+/* General Styles */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    animation: oceanWaves 15s infinite alternate;
+}
+
+@keyframes oceanWaves {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+.timer-container {
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Main Display */
+.display {
+    font-family: 'Orbitron', monospace;
+    font-size: 4em;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px;
+    overflow: hidden;
+    box-sizing: border-box;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.display span {
+    display: inline-block;
+    min-width: 60px;
+    padding: 0 5px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.display .colon {
+    margin: 0 10px;
+    min-width: unset;
+    padding: 0;
+    cursor: default;
+}
+
+.display:hover {
+    filter: brightness(1.05);
+    box-shadow: var(--container-shadow-dark);
+}
+
+/* Controls (buttons below display) */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-grow: 1;
+    min-width: 120px;
+    margin-top: 10px;
+}
+
+/* Styles for the 'Done' button (using .controls-button) */
+.controls-button {
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-grow: 1;
+    min-width: 120px;
+    margin-top: 10px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+
+/* Style for the mode toggle button */
+.mode-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 8px 15px;
+    font-size: 0.9em;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    background-color: transparent;
+    border: 1px solid;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .mode-toggle {
+    border-color: rgba(0, 0, 0, 0.2);
+    color: var(--button-text-color-light);
+}
+
+body.dark-mode .mode-toggle {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--button-text-color-dark);
+}
+
+.mode-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Modal Styles (general) - Reused */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease-out;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    position: relative;
+    max-width: 500px;
+    width: 90%;
+    animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/* For the small "Time's Up!" message modal */
+#messageModal #modalMessage {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+
+/* Styling for input fields within the modal */
+.input-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 8px;
+}
+
+.input-section input[type="number"] {
+    width: 65px;
+    padding: 10px;
+    font-size: 2.5em;
+    text-align: center;
+    border-radius: 10px;
+    -moz-appearance: textfield;
+    appearance: textfield;
+    transition: all 0.3s ease;
+}
+
+.input-section input::-webkit-outer-spin-button,
+.input-section input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.input-section span {
+    font-size: 2.5em;
+    margin: 0 2px;
+    font-weight: bold;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5) translateY(50px);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.05) translateY(-10px);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Utility class */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .timer-container {
+        padding: 25px;
+    }
+    h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+    .display {
+        font-size: 3em;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    .controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .controls button {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+    .controls-button {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+    .mode-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        font-size: 0.8em;
+    }
+    .modal-content {
+        padding: 30px;
+    }
+    .modal-content h2 {
+        font-size: 2em;
+    }
+    #modalMessage {
+        font-size: 1.5em;
+    }
+    /* Responsive for input section */
+    .input-section {
+        gap: 5px;
+    }
+    .input-section input[type="number"] {
+        width: 45px;
+        font-size: 1.8em;
+    }
+    .input-section span {
+        font-size: 1.8em;
+        margin: 0 1px;
+    }
+}

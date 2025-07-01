@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarm</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dark-mode">
+    <div class="background"></div>
+
+    <button id="modeToggle" class="mode-toggle"></button>
+
+    <div class="alarm-container">
+        <h1>Alarm</h1>
+
+        <div class="no-alarms-display" id="noAlarmsDisplay">
+            No Alarms Set
+            <i class="fas fa-bell alarm-icon"></i> </div>
+
+        <div class="display hidden" id="alarmDisplay">
+            <span id="displayHours">00</span> <span class="colon"> : </span>
+            <span id="displayMinutes">00</span> <span class="colon"> : </span>
+            <span id="displaySeconds">00</span>
+        </div>
+
+        <div class="controls">
+            <button id="setAlarmButton">Set Alarm</button>
+            <button id="cancelAlarmButton" class="hidden">Cancel All Alarms</button>
+        </div>
+
+        <div class="alarm-list-container">
+            <ul id="alarmsList" class="alarms-list">
+                </ul>
+        </div>
+    </div>
+
+    <div id="setAlarmModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Set Alarm Time</h2>
+            <div class="input-section">
+                <div class="time-inputs">
+                    <input type="number" id="modalHoursInput" min="0" max="12" value="12" placeholder="HH">
+                    <span>:</span>
+                    <input type="number" id="modalMinutesInput" min="0" max="59" value="00" placeholder="MM">
+                    <span>:</span>
+                    <input type="number" id="modalSecondsInput" min="0" max="59" value="00" placeholder="SS"> <select id="amPmSelect">
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                    </select>
+                </div>
+
+                <div class="snooze-frequency-section">
+                    <label for="snoozeMinutesInput">Snooze (mins):</label>
+                    <input type="number" id="snoozeMinutesInput" min="1" value="5" style="width: 50px; font-size: 1.2em;">
+
+                    <label for="frequencySelect">Frequency:</label>
+                    <select id="frequencySelect" style="width: auto; font-size: 1.2em;">
+                        <option value="once">Once</option>
+                        <option value="daily">Daily</option>
+                        <option value="weekdays">Weekdays</option>
+                        <option value="weekends">Weekends</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+                <div id="customDaysSection" class="input-section hidden" style="margin-bottom: 0; margin-top: 10px;">
+                    <label>Days:</label>
+                    <input type="checkbox" id="dayMon" value="1"><label for="dayMon">M</label>
+                    <input type="checkbox" id="dayTue" value="2"><label for="dayTue">Tu</label>
+                    <input type="checkbox" id="dayWed" value="3"><label for="dayWed">W</label>
+                    <input type="checkbox" id="dayThu" value="4"><label for="dayThu">Th</label>
+                    <input type="checkbox" id="dayFri" value="5"><label for="dayFri">F</label>
+                    <input type="checkbox" id="daySat" value="6"><label for="daySat">Sa</label>
+                    <input type="checkbox" id="daySun" value="0"><label for="daySun">Su</label>
+                </div>
+            </div>
+            <button id="modalSetButton" class="modal-button">Set Alarm</button>
+        </div>
+    </div>
+
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Alarm!</h2>
+            <p id="modalMessage">It's time!</p>
+            <button id="snoozeButton" class="modal-button">Snooze</button> <button id="dismissButton" class="modal-button">Dismiss</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

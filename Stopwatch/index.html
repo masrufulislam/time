@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+    <div class="background"></div>
+
+    <button id="modeToggle" class="mode-toggle"></button>
+
+    <div class="stopwatch-container">
+        <h1>Stopwatch</h1>
+        <div class="display">
+            <span id="minutes">00</span><span class="colon"> : </span><span id="seconds">00</span><span class="colon"> : </span><span id="milliseconds">00</span>
+        </div>
+        <div class="controls">
+            <button id="startButton">Start</button>
+            <button id="lapButton" disabled>Lap</button>
+            <button id="resetButton" class="hidden">Reset</button> </div>
+        <ul id="lapsList" class="laps-list"></ul> </div>
+
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Message</h2>
+            <p id="modalMessage"></p>
+            <button id="okButton" class="modal-button">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

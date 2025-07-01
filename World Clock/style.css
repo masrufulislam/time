@@ -1,0 +1,499 @@
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Color Variables */
+:root {
+    /* Light Mode Colors */
+    --body-bg-light: linear-gradient(90deg, #FAFAFA 0%, #9CF8FF 100%);
+    --container-bg-light: rgba(255, 255, 255, 0.15);
+    --container-shadow-light: 0 10px 30px rgba(0, 0, 0, 0.33);
+    --h1-color-light: #000000;
+    --h1-shadow-light: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    --display-bg-light: rgba(255, 255, 255, 0.9);
+    --display-color-light: #000000;
+    --display-shadow-light: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    --button-bg-light: rgba(255, 255, 255, 0.9);
+    --button-text-color-light: #000000;
+    --button-border-light: 1px solid rgba(0, 0, 0, 0.1);
+    --button-shadow-light: 0 5px 15px rgba(0, 0, 0, 0.2);
+    --select-bg-light: rgba(255, 255, 255, 0.7);
+    --select-border-light: 1px solid rgba(0, 0, 0, 0.15);
+    --select-color-light: #333;
+    --date-display-color-light: #000000;
+
+    /* Modal Light Mode Colors */
+    --modal-bg-light: linear-gradient(90deg, #FAFAFA 0%, #9CF8FF 100%);
+    --modal-shadow-light: 0 10px 30px rgba(0, 0, 0, 0.33);
+    --modal-h2-color-light: #000000;
+    --modal-h2-shadow-light: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    --modal-message-color-light: #000000;
+    --close-button-color-light: #999;
+    --close-button-hover-color-light: rgb(0, 0, 0);
+    --modal-button-bg-light: rgba(255, 255, 255, 0.9);
+    --modal-button-hover-bg-light: filter: brightness(0.9);
+    --modal-button-shadow-light: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+    /* Dark Mode Colors */
+    --body-bg-dark: linear-gradient(to bottom right, #000814, #091e25, #1c7e8f);
+    --container-bg-dark: rgba(255, 255, 255, 0.1);
+    --container-shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --h1-color-dark: #fff;
+    --h1-shadow-dark: 2px 2px 5px rgba(0, 0, 0, 0.4);
+    --display-bg-dark: rgba(0, 0, 0, 0.3);
+    --display-color-dark: #FFFFFF;
+    --display-shadow-dark: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    --button-bg-dark: rgba(0, 0, 0, 0.2);
+    --button-text-color-dark: #fff;
+    --button-border-dark: 1px solid rgba(255, 255, 255, 0.3);
+    --button-shadow-dark: 0 5px 15px rgba(0, 0, 0, 0.3);
+    --select-bg-dark: rgba(0, 0, 0, 0.2);
+    --select-border-dark: 1px solid rgba(255, 255, 255, 0.3);
+    --select-color-dark: #fff;
+    --date-display-color-dark: #fff;
+
+    /* Modal Dark Mode Colors */
+    --modal-bg-dark: var(--body-bg-dark);
+    --modal-shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --modal-h2-color-dark: #fff;
+    --modal-h2-shadow-dark: 2px 2px 5px rgba(0, 0, 0, 0.4);
+    --modal-message-color-dark: #fff;
+    --close-button-color-dark: #bbb;
+    --close-button-hover-color-dark: rgb(53, 90, 104);
+    --modal-button-bg-dark: rgba(0, 0, 0, 0.2);
+    --modal-button-hover-bg-dark: filter: brightness(1.1);
+    --modal-button-shadow-dark: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Light Mode Defaults */
+body.light-mode {
+    color: var(--button-text-color-light);
+}
+
+body.light-mode .background {
+    background: var(--body-bg-light);
+}
+
+body.light-mode .clock-container {
+    background-color: var(--container-bg-light);
+    box-shadow: var(--container-shadow-light);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+body.light-mode h1 {
+    color: var(--h1-color-light);
+    text-shadow: var(--h1-shadow-light);
+}
+
+body.light-mode .display {
+    background-color: var(--display-bg-light);
+    color: var(--display-color-light);
+    box-shadow: var(--display-shadow-light);
+    border: var(--button-border-light);
+}
+
+body.light-mode .time-zone-selector label,
+body.light-mode .timezone-name {
+    color: var(--h1-color-light);
+}
+
+body.light-mode .time-zone-selector select {
+    background-color: var(--select-bg-light);
+    border: var(--select-border-light);
+    color: var(--select-color-light);
+}
+
+body.light-mode .date-display {
+    color: var(--date-display-color-light);
+}
+
+/* Light mode modal styles */
+body.light-mode .modal-content {
+    background: var(--modal-bg-light);
+    box-shadow: var(--modal-shadow-light);
+    color: var(--modal-text-color-light);
+    border: var(--button-border-light);
+}
+
+body.light-mode .modal-content h2 {
+    color: var(--modal-h2-color-light);
+    text-shadow: var(--modal-h2-shadow-light);
+}
+
+body.light-mode #modalMessage {
+    color: var(--modal-text-color-light);
+    text-shadow: none;
+}
+
+body.light-mode .close-button {
+    color: var(--close-button-color-light);
+}
+
+body.light-mode .close-button:hover,
+body.light-mode .close-button:focus {
+    color: var(--close-button-hover-color-light);
+}
+
+body.light-mode .modal-button {
+    background: var(--button-bg-light);
+    box-shadow: var(--button-shadow-light);
+    color: var(--button-text-color-light);
+}
+
+body.light-mode .modal-button:hover {
+    filter: brightness(0.9);
+    background: var(--button-bg-light);
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    color: var(--button-text-color-dark);
+}
+
+body.dark-mode .background {
+    background: var(--body-bg-dark);
+}
+
+body.dark-mode .clock-container {
+    background-color: var(--container-bg-dark);
+    box-shadow: var(--container-shadow-dark);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+body.dark-mode h1 {
+    color: var(--h1-color-dark);
+    text-shadow: var(--h1-shadow-dark);
+}
+
+body.dark-mode .display {
+    background-color: var(--display-bg-dark);
+    color: var(--display-color-dark);
+    box-shadow: var(--display-shadow-dark);
+    border: var(--button-border-dark);
+}
+
+body.dark-mode .time-zone-selector label,
+body.dark-mode .timezone-name {
+    color: var(--h1-color-dark);
+}
+
+body.dark-mode .time-zone-selector select {
+    background-color: var(--select-bg-dark);
+    border: var(--select-border-dark);
+    color: var(--select-color-dark);
+}
+
+body.dark-mode .date-display {
+    color: var(--date-display-color-dark);
+}
+
+/* Dark mode modal styles */
+body.dark-mode .modal-content {
+    background: var(--modal-bg-dark);
+    box-shadow: var(--modal-shadow-dark);
+    color: var(--modal-text-color-dark);
+    border: var(--button-border-dark);
+}
+
+body.dark-mode .modal-content h2 {
+    color: var(--modal-h2-color-dark);
+    text-shadow: var(--modal-h2-shadow-dark);
+}
+
+body.dark-mode #modalMessage {
+    color: var(--modal-text-color-dark);
+    text-shadow: none;
+}
+
+body.dark-mode .close-button {
+    color: var(--close-button-color-dark);
+}
+
+body.dark-mode .close-button:hover,
+body.dark-mode .close-button:focus {
+    color: var(--close-button-hover-color-dark);
+}
+
+body.dark-mode .modal-button {
+    background: var(--button-bg-dark);
+    box-shadow: var(--button-shadow-dark);
+    color: var(--button-text-color-dark);
+}
+
+body.dark-mode .modal-button:hover {
+    filter: brightness(1.1);
+    background: var(--button-bg-dark);
+}
+
+/* General Styles */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    animation: oceanWaves 15s infinite alternate;
+}
+
+@keyframes oceanWaves {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+.clock-container {
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    width: 90%;
+    max-width: 700px;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.display {
+    font-family: 'Orbitron', monospace;
+    font-size: 4em;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px;
+    overflow: hidden;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.date-display {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.timezone-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1em;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.time-zone-selector {
+    margin-bottom: 30px;
+}
+
+.time-zone-selector label {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1em;
+    margin-right: 10px;
+}
+
+.time-zone-selector select {
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23333' width='18px' height='18px'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3Cpath d='M0 0h24v24H0z' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 35px;
+}
+
+/* Dark mode specific arrow color */
+body.dark-mode .time-zone-selector select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff' width='18px' height='18px'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3Cpath d='M0 0h24v24H0z' fill='none'/%3E%3C/svg%3E");
+}
+
+.time-zone-selector select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* Style for the mode toggle button */
+.mode-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 8px 15px;
+    font-size: 0.9em;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    background-color: transparent;
+    border: 1px solid;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .mode-toggle {
+    border-color: rgba(0, 0, 0, 0.2);
+    color: var(--button-text-color-light);
+}
+
+body.dark-mode .mode-toggle {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--button-text-color-dark);
+}
+
+.mode-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease-out;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    position: relative;
+    max-width: 500px;
+    width: 90%;
+    animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.modal-content h2 {
+    margin-bottom: 25px;
+    font-size: 2.5em;
+}
+
+#modalMessage {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.modal-button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5) translateY(50px);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.05) translateY(-10px);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .clock-container {
+        padding: 25px;
+    }
+    h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+    .display {
+        font-size: 3em;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    .date-display {
+        font-size: 1em;
+        margin-bottom: 20px;
+    }
+    .timezone-name {
+        font-size: 0.9em;
+    }
+    .time-zone-selector {
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    .time-zone-selector label {
+        margin-right: 0;
+    }
+    .time-zone-selector select {
+        width: 100%;
+        max-width: 250px;
+    }
+    .mode-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        font-size: 0.8em;
+    }
+    .modal-content {
+        padding: 30px;
+    }
+    .modal-content h2 {
+        font-size: 2em;
+    }
+    #modalMessage {
+        font-size: 1.5em;
+    }
+}

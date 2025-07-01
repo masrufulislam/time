@@ -1,0 +1,763 @@
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif; /* Using Inter for general text */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Prevent scrollbars from background */
+    transition: background 0.5s ease, color 0.5s ease; /* Smooth transition for background and text color */
+}
+
+/* Color Variables - Adjusted to match Timer's 'good' styles.css */
+:root {
+    /* Light Mode Colors */
+    --body-bg-light: linear-gradient(90deg, #FAFAFA 0%, #9CF8FF 100%);
+    --container-bg-light: rgba(255, 255, 255, 0.15); /* Semi-transparent white for container */
+    --container-shadow-light: 0 10px 30px rgba(0, 0, 0, 0.33);
+    --h1-color-light: #000000; /* Matching Timer's h1 */
+    --h1-shadow-light: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    --display-bg-light: rgba(255, 255, 255, 0.9);
+    --display-color-light: #000000;
+    --display-shadow-light: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    --button-bg-light: rgba(255, 255, 255, 0.9);
+    --button-text-color-light: #000000; /* Matching Timer's buttons */
+    --button-border-light: 1px solid rgba(0, 0, 0, 0.1);
+    --button-shadow-light: 0 5px 15px rgba(0, 0, 0, 0.2);
+    --input-bg-light: rgba(255, 255, 255, 0.7);
+    --input-border-light: 1px solid rgba(0, 0, 0, 0.15);
+    --input-color-light: #000000; /* Matching Timer's inputs */
+    --input-placeholder-light: #888;
+    --list-bg-light: rgba(255, 255, 255, 0.7); /* For alarm list background */
+    --list-item-border-light: rgba(0, 0, 0, 0.05);
+    --list-text-color-light: #333;
+
+
+    /* Modal specific colors (for message modal and set time modal) - Light Mode*/
+    --modal-h2-color-light: #000000; /* Matching Timer's modal h2 */
+    --modal-text-color-light: #000000; /* Matching Timer's modal text */
+    --modal-close-color-light: #999;
+    --modal-close-hover-color-light: rgb(0, 0, 0); /* Matching Timer's modal close */
+    --modal-bg-light: linear-gradient(90deg, #FAFAFA 0%, #9CF8FF 100%); /* Crucial: Solid gradient for light mode modals */
+
+
+    /* Dark Mode Colors */
+    --body-bg-dark: linear-gradient(to bottom right, #000814, #091e25, #1c7e8f);
+    --container-bg-dark: rgba(255, 255, 255, 0.1); /* Semi-transparent white for container */
+    --container-shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --h1-color-dark: #fff;
+    --h1-shadow-dark: 2px 2px 5px rgba(0, 0, 0, 0.4);
+    --display-bg-dark: rgba(0, 0, 0, 0.3);
+    --display-color-dark: #FFFFFF;
+    --display-shadow-dark: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    --button-bg-dark: rgba(0, 0, 0, 0.2);
+    --button-text-color-dark: #fff;
+    --button-border-dark: 1px solid rgba(255, 255, 255, 0.3);
+    --button-shadow-dark: 0 5px 15px rgba(0, 0, 0, 0.3);
+    --input-bg-dark: rgba(0, 0, 0, 0.2);
+    --input-border-dark: 1px solid rgba(255, 255, 255, 0.3);
+    --input-color-dark: #fff;
+    --input-placeholder-dark: #aaa;
+    --list-bg-dark: rgba(0, 0, 0, 0.2);
+    --list-item-border-dark: rgba(255, 255, 255, 0.1);
+    --list-text-color-dark: #fff;
+
+
+    /* Modal specific colors (for message modal and set time modal) - Dark Mode*/
+    --modal-h2-color-dark: #fff;
+    --modal-text-color-dark: #fff;
+    --modal-close-color-dark: #bbb;
+    --modal-close-hover-color-dark: rgb(53, 90, 104);
+    --modal-bg-dark: var(--body-bg-dark); /* Crucial: Solid gradient for dark mode modals */
+}
+
+/* Light Mode Defaults */
+body.light-mode {
+    color: var(--button-text-color-light);
+}
+
+body.light-mode .background {
+    background: var(--body-bg-light);
+}
+
+body.light-mode .alarm-container {
+    background-color: var(--container-bg-light);
+    box-shadow: var(--container-shadow-light);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+body.light-mode h1 {
+    color: var(--h1-color-light);
+    text-shadow: var(--h1-shadow-light);
+}
+
+body.light-mode .display {
+    background-color: var(--display-bg-light);
+    color: var(--display-color-light);
+    box-shadow: var(--display-shadow-light);
+    border: var(--button-border-light);
+}
+
+/* New: Style for the "No Alarms" state display */
+body.light-mode .no-alarms-display {
+    background-color: transparent; /* Make it blend with container */
+    border: none;
+    box-shadow: none;
+    color: var(--h1-color-light);
+    font-size: 1.5em; /* Smaller text for "No Alarms" */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px; /* Consistent height */
+    margin-bottom: 30px;
+    cursor: default; /* Not interactive */
+}
+
+body.light-mode .no-alarms-display .alarm-icon {
+    font-size: 3em; /* Big icon */
+    margin-top: 10px;
+}
+
+
+body.light-mode .input-section input[type="number"],
+body.light-mode .input-section select { /* Added select for AM/PM, snooze, frequency */
+    background-color: var(--input-bg-light);
+    border: var(--input-border-light);
+    color: var(--input-color-light);
+    font-family: 'Orbitron', monospace;
+}
+body.light-mode .input-section input::placeholder {
+    color: var(--input-placeholder-light);
+}
+body.light-mode .input-section span {
+    color: var(--h1-color-light);
+    font-family: 'Orbitron', monospace;
+}
+
+body.light-mode .controls button,
+body.light-mode .modal-button {
+    background: var(--button-bg-light);
+    box-shadow: var(--button-shadow-light);
+    color: var(--button-text-color-light);
+    border: var(--button-border-light);
+    font-family: 'Orbitron', sans-serif;
+}
+
+body.light-mode .controls button:hover,
+body.light-mode .modal-button:hover {
+    filter: brightness(0.9);
+}
+
+/* --- LIGHT MODE MODAL STYLES --- */
+body.light-mode .modal-content {
+    background: var(--modal-bg-light); /* Set to solid gradient */
+    box-shadow: var(--container-shadow-light);
+    color: var(--modal-text-color-light);
+    border: var(--button-border-light);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.light-mode .modal-content h2 {
+    color: var(--modal-h2-color-light);
+    text-shadow: var(--h1-shadow-light);
+    font-family: 'Orbitron', sans-serif;
+}
+
+body.light-mode .close-button {
+    color: var(--modal-close-color-light);
+}
+
+body.light-mode .close-button:hover,
+body.light-mode .close-button:focus {
+    color: var(--modal-close-hover-color-light);
+}
+
+body.light-mode .modal-button {
+    background: var(--button-bg-light);
+    box-shadow: var(--button-shadow-light);
+    color: var(--button-text-color-light);
+    border: var(--button-border-light);
+    font-family: 'Orbitron', sans-serif;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+body.light-mode .modal-button:hover {
+    filter: brightness(0.9);
+}
+
+/* Light mode specific for alarms list */
+body.light-mode .alarm-list-container h2 { /* Targeting the h2 within alarm-list-container */
+    color: var(--h1-color-light);
+    text-shadow: var(--h1-shadow-light);
+    font-family: 'Inter', sans-serif;
+    margin-top: 30px;
+}
+body.light-mode .alarms-list {
+    background-color: var(--list-bg-light);
+    color: var(--list-text-color-light);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .alarms-list li {
+    border-color: var(--list-item-border-light);
+}
+
+body.light-mode .alarms-list li button {
+    background: var(--button-bg-light);
+    color: var(--button-text-color-light);
+    border: var(--button-border-light);
+    box-shadow: var(--button-shadow-light);
+}
+body.light-mode .alarms-list li button:hover {
+    filter: brightness(0.9);
+}
+
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    color: var(--button-text-color-dark);
+}
+
+body.dark-mode .background {
+    background: var(--body-bg-dark);
+}
+
+body.dark-mode .alarm-container {
+    background-color: var(--container-bg-dark);
+    box-shadow: var(--container-shadow-dark);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+body.dark-mode h1 {
+    color: var(--h1-color-dark);
+    text-shadow: var(--h1-shadow-dark);
+}
+
+body.dark-mode .display {
+    background-color: var(--display-bg-dark);
+    color: var(--display-color-dark);
+    box-shadow: var(--display-shadow-dark);
+    border: var(--button-border-dark);
+}
+
+/* New: Style for the "No Alarms" state display */
+body.dark-mode .no-alarms-display {
+    background-color: transparent; /* Make it blend with container */
+    border: none;
+    box-shadow: none;
+    color: var(--h1-color-dark);
+    font-size: 1.5em; /* Smaller text for "No Alarms" */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px; /* Consistent height */
+    margin-bottom: 30px;
+    cursor: default; /* Not interactive */
+}
+
+body.dark-mode .no-alarms-display .alarm-icon {
+    font-size: 3em; /* Big icon */
+    margin-top: 10px;
+}
+
+body.dark-mode .input-section input[type="number"],
+body.dark-mode .input-section select { /* Added select for AM/PM, snooze, frequency */
+    background-color: var(--input-bg-dark);
+    border: var(--input-border-dark);
+    color: var(--input-color-dark);
+    font-family: 'Orbitron', monospace;
+}
+body.dark-mode .input-section input::placeholder {
+    color: var(--input-placeholder-dark);
+}
+body.dark-mode .input-section span {
+    color: var(--h1-color-dark);
+    font-family: 'Orbitron', monospace;
+}
+
+body.dark-mode .controls button,
+body.dark-mode .modal-button {
+    background: var(--button-bg-dark);
+    box-shadow: var(--button-shadow-dark);
+    color: var(--button-text-color-dark);
+    border: var(--button-border-dark);
+    font-family: 'Orbitron', sans-serif;
+}
+
+body.dark-mode .controls button:hover,
+body.dark-mode .modal-button:hover {
+    filter: brightness(1.1);
+}
+
+/* --- DARK MODE MESSAGE MODAL STYLES --- */
+body.dark-mode .modal-content {
+    background: var(--modal-bg-dark); /* Set to solid gradient */
+    box-shadow: var(--container-shadow-dark);
+    color: var(--modal-text-color-dark);
+    border: var(--button-border-dark);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.dark-mode .modal-content h2 {
+    color: var(--modal-h2-color-dark);
+    text-shadow: var(--h1-shadow-dark);
+    font-family: 'Orbitron', sans-serif;
+}
+
+body.dark-mode .close-button {
+    color: var(--modal-close-color-dark);
+}
+
+body.dark-mode .close-button:hover,
+body.dark-mode .close-button:focus {
+    color: var(--modal-close-hover-color-dark);
+}
+
+body.dark-mode .modal-button {
+    background: var(--button-bg-dark);
+    box-shadow: var(--button-shadow-dark);
+    color: var(--button-text-color-dark);
+    border: var(--button-border-dark);
+    font-family: 'Orbitron', sans-serif;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+body.dark-mode .modal-button:hover {
+    filter: brightness(1.1);
+}
+
+/* Dark mode specific for alarms list */
+body.dark-mode .alarms-list-container h2 {
+    color: var(--h1-color-dark);
+    text-shadow: var(--h1-shadow-dark);
+    font-family: 'Inter', sans-serif;
+    margin-top: 30px;
+}
+body.dark-mode .alarms-list {
+    background-color: var(--list-bg-dark);
+    color: var(--list-text-color-dark);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.dark-mode .alarms-list li {
+    border-color: var(--list-item-border-dark);
+}
+body.dark-mode .alarms-list li button {
+    background: var(--button-bg-dark);
+    color: var(--button-text-color-dark);
+    border: var(--button-border-dark);
+    box-shadow: var(--button-shadow-dark);
+}
+body.dark-mode .alarms-list li button:hover {
+    filter: brightness(1.1);
+}
+
+
+/* General Styles */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    animation: oceanWaves 15s infinite alternate;
+}
+
+@keyframes oceanWaves {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+.alarm-container {
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    width: 90%;
+    max-width: 700px;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Main Display */
+.display { /* This will be hidden when no alarms are set */
+    font-family: 'Orbitron', monospace;
+    font-size: 4em;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px;
+    overflow: hidden;
+    box-sizing: border-box;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.display span {
+    display: inline-block;
+    min-width: 60px;
+    padding: 0 5px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.display .colon {
+    margin: 0 10px;
+    min-width: unset;
+    padding: 0;
+    cursor: default;
+}
+
+.display:hover {
+    filter: brightness(1.05);
+    box-shadow: var(--container-shadow-dark);
+}
+
+/* Controls (buttons below display) */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-grow: 1;
+    min-width: 120px;
+    margin-top: 10px;
+}
+
+/* Style for the mode toggle button */
+.mode-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 8px 15px;
+    font-size: 0.9em;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    background-color: transparent;
+    border: 1px solid;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+body.light-mode .mode-toggle {
+    border-color: rgba(0, 0, 0, 0.2);
+    color: var(--button-text-color-light);
+}
+
+body.dark-mode .mode-toggle {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--button-text-color-dark);
+}
+
+.mode-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Modal Styles (general) - Reused */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease-out;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    position: relative;
+    max-width: 600px;
+    width: 90%;
+    animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/* Specific modal message styles */
+#messageModal #modalMessage {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+/* Styling for input fields within the modal */
+.input-section {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping for more inputs */
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 8px; /* Adjusted gap for new inputs */
+}
+
+.input-section .time-inputs { /* Group for HH:MM:SS */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px; /* Space between time and other inputs */
+}
+
+.snooze-frequency-section { /* Added for spacing control */
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Adjust gap between elements in this section */
+    margin-top: 15px; /* Space above this section */
+}
+
+.input-section input[type="number"],
+.input-section select { /* Apply to select as well */
+    width: 65px;
+    padding: 10px;
+    font-size: 2.5em; /* Match display font size */
+    text-align: center;
+    border-radius: 10px;
+    -moz-appearance: textfield;
+    appearance: textfield;
+    transition: all 0.3s ease;
+}
+
+.input-section select {
+    width: auto; /* Allow select to size naturally */
+    min-width: 80px; /* Give it some minimum width */
+}
+
+.input-section input::-webkit-outer-spin-button,
+.input-section input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.input-section span {
+    font-size: 2.5em;
+    margin: 0 2px;
+    font-weight: bold;
+}
+
+/* New: Styles for the alarm list */
+.alarm-list-container {
+    margin-top: 40px; /* Increased margin-top for spacing from controls */
+    max-height: 250px; /* Limit height to enable scrolling */
+    overflow-y: auto; /* Enable vertical scrolling */
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid; /* Will be set by light/dark mode */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05); /* Similar to display shadow */
+}
+
+.alarms-list-container h2 {
+    font-family: 'Inter', sans-serif; /* Simpler font for subheading */
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    text-shadow: none; /* No shadow for subheading */
+}
+
+.alarms-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.alarms-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border-bottom: 1px solid; /* Will be set by light/dark mode */
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2em;
+    position: relative;
+}
+
+.alarms-list li:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.alarms-list li .alarm-time {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.alarms-list li button {
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    margin-left: 10px;
+}
+
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5) translateY(50px);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.05) translateY(-10px);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Utility class */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .alarm-container {
+        padding: 25px;
+    }
+    h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+    /* New: Responsive for "No Alarms" display */
+    .no-alarms-display {
+        font-size: 1.2em;
+        margin-bottom: 20px;
+    }
+    .no-alarms-display .alarm-icon {
+        font-size: 2.5em;
+    }
+
+    .display {
+        font-size: 3em;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    .controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .controls button {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+    .mode-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        font-size: 0.8em;
+    }
+    .modal-content {
+        padding: 30px;
+    }
+    .modal-content h2 {
+        font-size: 2em;
+    }
+    #modalMessage {
+        font-size: 1.5em;
+    }
+    .input-section {
+        flex-direction: column; /* Stack inputs vertically */
+        gap: 10px;
+    }
+    .input-section .time-inputs {
+        flex-direction: row; /* Keep HH:MM:SS in a row */
+        gap: 5px;
+        margin-bottom: 10px;
+    }
+    .input-section input[type="number"],
+    .input-section select {
+        width: 45px; /* Smaller width for inputs */
+        font-size: 1.8em;
+    }
+    .input-section select {
+        min-width: 60px;
+    }
+    .input-section span {
+        font-size: 1.8em;
+        margin: 0 1px;
+    }
+    .alarms-list-container h2 {
+        font-size: 1.2em;
+    }
+    .alarms-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 1em;
+    }
+    .alarms-list li button {
+        width: 100%;
+        margin-top: 8px;
+        margin-left: 0;
+    }
+}
